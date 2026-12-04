@@ -21,7 +21,7 @@ export default function RunnerWorkspace() {
   const categories = useMemo(() => ["All", ...new Set(runnerTools.map((tool) => tool.category))], [])
   const [category, setCategory] = useState("All")
   const [search, setSearch] = useState("")
-  const [selectedId, setSelectedId] = useState(runnerTools[0].id)
+  const [selectedId, setSelectedId] = useState(() => runnerTools.find((tool) => tool.enabled)?.id ?? runnerTools[0].id)
   const [file, setFile] = useState<File | null>(null)
   const [output, setOutput] = useState("Select a tool to inspect its runner policy.")
   const [error, setError] = useState("")
